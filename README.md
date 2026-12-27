@@ -30,15 +30,17 @@ It turns the radio into a stand-alone communicator with its own screen: chat, se
 When you want a bigger screen, open the **WebUI** in any browser, at `http://<devicename>.local`.
 It also still works with the usual MeshCore apps (Android, iOS, web) over BLE or WiFi.
 
-**Latest release: v0.9.16**. See the [User Guide](https://github.com/dabeani/meshcoreterm/wiki/UserGuide) (quick start, glossary, every Mgmt page explained), the [changelog](./CHANGELOG.md) and the [releases page](https://github.com/dabeani/meshcoreterm/releases).
+**Latest release: v0.9.17**. See the [User Guide](https://github.com/dabeani/meshcoreterm/wiki/UserGuide) (quick start, glossary, every Mgmt page explained), the [changelog](./CHANGELOG.md) and the [releases page](https://github.com/dabeani/meshcoreterm/releases).
 
-**New in v0.9.16:**
-- **New board: Seeed Wio Tracker L2 Pro**: handheld with a 3.2″ touch screen, GPS, microSD, speaker and battery.
-- **New WebUI-only images** for the **Heltec V3** and the **Seeed XIAO ESP32S3 WIO** (used in the browser; the XIAO starts in Bluetooth, keeps 350 contacts and shows messages on the OLED of the XIAO expansion board when it is plugged in).
-- **Elecrow CrowPanel Advance 5.0″** as an untested preview.
-- **Mentions:** `@[Name]` in a message shows the coloured name; tap or click it to open that contact.
-- **The MeshCore app's command line works on MC Term:** WiFi network and password, the switch between WiFi and Bluetooth, time zone and Bluetooth PIN.
-- **SenseCAP Indicator:** the RP2040 part now updates online (install its v0.9.16 image once over USB).
+**New in v0.9.17:**
+- **New boards:** the **M5Stack Cardputer-Adv** with the Cap LoRa-1262 (used with its keys) and the **Seeed Wio-LR2021 Dev Kit** (WebUI-only, long-range band and 2.4 GHz, pictures and voice messages with the Media HAT).
+- **Home Assistant:** your devices with contacts, messages, map, settings and alarms on a page in Home Assistant, with the [MC-Term integration](https://github.com/dabeani/meshcoreterm-ha).
+- **WebUI map:** 3D view, street maps, satellite pictures and live packets.
+- **Contacts:** block, online / offline mark, the way to a contact with names, trace route over your own repeaters.
+- **Repeater Admin** also for rooms and sensors.
+- **Newest messages on top**, copy a message, channel alerts, unread messages on the lock screen, lock pictures from any photo.
+- **MQTT and CoreScope coverage** with more servers and options.
+- **Based on MeshCore 1.19.0.**
 
 > ☕ **MC Term is a free hobby project.** If it is useful to you, please consider [buying me a coffee](https://buymeacoffee.com/bmks). Thank you very much!
 
@@ -109,13 +111,13 @@ The screenshots show the **WebUI on a phone**, reached at `http://<devicename>.l
     <td align="center"><img src="images/device-heltec-v4.jpg" height="170"><br><sub>Heltec V4 with display</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="images/device-wio-l2-pro.jpg" height="170"><br><sub>Seeed Wio Tracker L2 Pro <i>(new)</i></sub></td>
-    <td align="center"><sub><a href="https://www.elecrow.com/pub/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html">Elecrow CrowPanel Advance 5.0″</a><br><i>(untested preview)</i></sub></td>
-    <td align="center"><sub><b>WebUI-only (no screen):</b><br>Heltec V3<br>Seeed XIAO ESP32S3 WIO</sub></td>
+    <td align="center"><img src="images/device-wio-l2-pro.jpg" height="170"><br><sub>Seeed Wio Tracker L2 Pro</sub></td>
+    <td align="center"><sub><a href="https://www.elecrow.com/pub/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html">Elecrow CrowPanel Advance 5.0″</a><br><i>(untested preview)</i><br><br>M5Stack Cardputer-Adv with Cap LoRa-1262 <i>(new)</i></sub></td>
+    <td align="center"><sub><b>WebUI-only (no screen):</b><br>Heltec V3<br>Seeed XIAO ESP32S3 WIO<br>Seeed Wio-LR2021 Dev Kit</sub></td>
   </tr>
 </table>
 
-The T-Display P4 firmware is not yet on a solid release candidate. It is shared so you can try the current state. The Elecrow CrowPanel Advance 5.0″ build (hardware V1.2 / V1.3 with the SX1262 module) was written from the vendor's schematic and examples and has not run on a real board yet. The WebUI-only images have no touch interface: you use them in the browser (Heltec V3: WiFi only; XIAO ESP32S3 WIO: starts in Bluetooth, a triple click on its button switches to WiFi and the WebUI). More boards without a screen are in preparation.
+The T-Display P4 firmware is not yet on a solid release candidate. It is shared so you can try the current state. The Elecrow CrowPanel Advance 5.0″ build (hardware V1.2 / V1.3 with the SX1262 module) was written from the vendor's schematic and examples and has not run on a real board yet. The WebUI-only images have no touch interface: you use them in the browser (Heltec V3: WiFi only; XIAO ESP32S3 WIO and Wio-LR2021 Dev Kit: start in Bluetooth, a triple click on the button switches to WiFi and the WebUI). More boards without a screen are in preparation.
 
 ## 🚀 Installation
 
@@ -133,6 +135,8 @@ The T-Display P4 firmware is not yet on a solid release candidate. It is shared 
    | `firmware_elecrow50_v…` | Elecrow CrowPanel Advance 5.0″ (hardware V1.2 / V1.3, untested preview) |
    | `firmware_heltecv3_v…` | Heltec V3 (WebUI-only) |
    | `firmware_xiaos3wio_v…` | Seeed XIAO ESP32S3 WIO (WebUI-only) |
+   | `firmware_cardputeradv_v…` | M5Stack Cardputer-Adv with the Cap LoRa-1262 |
+   | `firmware_wiolr2021_v…` | Seeed Wio-LR2021 Dev Kit (WebUI-only) |
 
 2. Open <https://flasher.meshcore.io/> and choose **Custom Firmware**.
 3. **First installation:** use the `…-merged.bin` file and do a **full flash erase** (this removes all settings).

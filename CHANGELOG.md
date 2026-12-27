@@ -2,6 +2,116 @@
 
 All notable changes to this project.
 
+## [v0.9.17] - 2026-12-27
+
+### What's new
+
+#### New boards
+
+- **New board: M5Stack Cardputer-Adv with the Cap LoRa-1262:** MC-Term runs on its small screen and is used with the keys alone (**Ctrl+L** wakes a dark screen); it has little memory, so there is no Map tab, MQTT or Coverage on it (tested on one board; phone pairing and sending not tested).
+- **New board: Seeed Wio-LR2021 Dev Kit (WebUI-only):** MC-Term runs on this board without a screen and is used from the browser, on the usual long-range band or on 2.4 GHz; **Mgmt → Sensors** shows the temperature and supply voltage of its radio chip (tested on two Dev Kits; range on 2.4 GHz not tested).
+
+#### Messages
+
+- **Newest messages on top:** **Mgmt → Messages → Newest Messages** puts the newest message of every chat at the top instead of the bottom, on the device, in the browser and in Home Assistant (tested on the CrowPanel 3.5 and with a demo device in Home Assistant; Room Console not tested on a device).
+- **Copy in the message detail:** open a message and tap **Copy** to copy its whole text, on the device and in the browser (tested on the Wio Tracker L2 Pro).
+- **Channel alerts in Mgmt → Messages:** one setting decides which new channel messages may sound, blink or wake the screen: all, only those that mention you, or none (tested on the Wio Tracker L2 Pro).
+- **Sounds sent like an emoji:** in a direct chat you can send a short sound such as a bell or a clap, and it plays on the other MC-Term device unless its owner switched **Sound Effects** off (tested on two Wio-LR2021 Dev Kits; the sound on boards with a screen not tested).
+- **Message lists in the WebUI:** every message has the same shape, with narrow badges and the buttons always in the same place on the right, also in a small window (tested in an automated browser; real phones not tested).
+- **Several contacts with the same ID:** when several contacts share the short ID of a hop, a tap on that hop now asks which one to open, and **Back** returns to the chat or message you came from (tested on the T-Deck Plus and the Cardputer-Adv; a real trackball not tested).
+- **Delete a message asks first:** **Del** in a message detail on the device now asks first, as the WebUI already did (tested on the T-Deck Plus and the Cardputer-Adv).
+
+#### Contacts and repeaters
+
+- **Block a contact:** **Block** in a contact's detail removes it with its messages and ignores it from then on; unblock it under **Mgmt → Contacts → Blocked** (tested on the Wio Tracker L2 Pro).
+- **Online / Offline mark for repeaters and rooms:** a green or red mark shows whether a repeater or room was heard lately, and the contact list can show only the offline ones (tested on the Wio Tracker L2 Pro and the Heltec V4).
+- **Last heard counts every sign of life:** messages, answers and relayed packets now count too, not only adverts (tested on the Wio Tracker L2 Pro and the Heltec V4).
+- **Path hops as names in the contact detail:** the way to a contact is listed stop by stop with the names of the devices, and a tap opens that device (tested on the CrowPanel 3.5 and the T-Display P4).
+- **Trace route with your own repeaters:** under **Mgmt → Contacts → Trace Route** you pick repeaters from the list or the map and see how well the signal arrives at each stop (tested on the Wio Tracker L2 Pro).
+- **ZeroPing in the WebUI:** the quick test whether a node is in direct reach is now also in the browser, and it asks first when several repeaters share the same ID (tested on the Wio Tracker L2 Pro; an answered ping not tested).
+- **Repeater Admin for rooms and sensors:** rooms and sensors can now be managed like repeaters, and you can edit the owner text and the position of a node and switch a room to read-only; a node with MeshCore 1.19 or newer can also have a password that only allows reading (tested on the Wio Tracker L2 Pro and the CrowPanel 3.5 with a simulated login).
+- **Repeater radio in one message:** in Repeater Admin the frequency, bandwidth, SF and CR are changed together and sent to the repeater in one message instead of one per value, in the browser and on the device (tested on the T-Deck Plus with the sending intercepted; a real repeater not tested).
+
+#### Map and GPS
+
+- **3D map and vector maps in the WebUI:** the browser map can tilt into a 3D view of the landscape, with street maps, satellite pictures, peaks and place names (tested on three boards in a desktop browser; real phones not tested).
+- **Live packets on the WebUI map:** tap **Live** on the browser map to watch each heard packet run from the sender over the repeaters to you, on all boards except the Heltec V3 (tested on three boards in a desktop browser).
+- **Map without tiles tells you what to do:** an empty map now says which step is missing (tested on the Wio Tracker L2 Pro).
+- **Connect your own GPS receiver:** you can connect your own GPS receiver, now also to the Seeed XIAO ESP32S3 WIO, and set its power, wake and reset pins under **Mgmt → GPS**; it starts without a restart, and a device without a receiver no longer hangs (tested on the XIAO ESP32S3 WIO and the CrowPanel 3.5; a position fix not tested).
+- **Power-saving GPS and GPS Guard:** the GPS can sleep and wake only now and then for a position (**Fix Period**), and **Guard**, which you can switch on, ignores positions and times that cannot be right (tested on three boards; the Guard's time warning not tested).
+- **Tracking only for your neighbours:** under **Mgmt → GPS → Tracking sends** you choose whether the whole mesh learns about your new position as before or only your direct neighbours (tested on the Heltec V4 with a simulated move).
+
+#### Connections
+
+- **Home Assistant:** with the [MC-Term integration](https://github.com/dabeani/meshcoreterm-ha) Home Assistant finds your devices in the WiFi and has its own MC-Term page with contacts, messages with their paths and repeats, map, settings and alarms that stays readable while the device is off; switch it off or limit it on the device under **Mgmt → UI** (tested on the Heltec V4 and the Cardputer-Adv with a test installation of Home Assistant).
+- **More MQTT servers for the analyzer maps:** the link to the public analyzer maps knows more servers, can use more of them at once and lets you choose per server what is sent (tested on several boards with test servers; the new public servers not tested).
+- **Coverage for CoreScope:** **Mgmt → Coverage** reports which nodes your radio hears, with your position, to a CoreScope coverage map and keeps the records while you are offline, on the SD card where the board has one (tested on several boards with test servers; the records on the map not seen yet).
+- **Bluetooth name:** give your device its own name for the phone's Bluetooth list under **Mgmt → BLE → Name**, used after the next restart (tested on the CrowPanel 3.5; not seen on a phone).
+- **WiFi profiles travel with the SD card:** with **Primary Disk** set to the SD card, every WiFi network on the card works at once in any MC-Term device; the passwords are stored encrypted and those from another device are never shown (tested on the Cardputer-Adv with a simulated second device; a card moved to another board not tested).
+- **Change settings with get and set:** the WebUI settings can also be read and changed with `get` and `set` in the phone app and on the CLI page, and from a contact you allow, except WiFi, PIN and others that could lock you out (tested on the Wio Tracker L2 Pro and the CrowPanel 7).
+- **Based on MeshCore 1.19.0** (was 1.18.0): you get the fixes and features of the new MeshCore version, and its new phone-app commands change the same settings as the device and the browser (tested on three boards; not from the phone app).
+
+#### Screen and settings
+
+- **Lock Unread:** the lock screen and the Clock screen saver can show who wrote to you and how many messages are unread (tested on the Wio Tracker L2 Pro).
+- **Lock pictures from any photo:** choose any photo in the browser under **Mgmt → Lock** and it is cut to fit the screen; with an SD card the device keeps several to pick from (tested on the Wio Tracker L2 Pro).
+- **Community radio presets:** **Mgmt → Radio → Preset** lists the radio settings the communities use, shows which one matches yours and sets one with a single pick (tested on three boards; no transmit test).
+- **Key Focus:** on the T-Deck you can move a frame from button to button with the trackball and use the marked one with a click; switch it on under **Mgmt → UI** (off by default; the Cardputer-Adv always works this way; tested on the T-Deck Plus and the Cardputer-Adv; a real trackball not tested).
+- **Battery Factor:** if your battery voltage is shown too high or too low, correct it under **Mgmt → UI → Battery Factor** on boards that support it (tested on the Heltec V4; not compared with a voltmeter).
+- **Tidier Mgmt UI, Light and Lock pages:** settings that belong together now sit together (tested on the Wio Tracker L2 Pro).
+- **About page:** **Mgmt → About** says what MC-Term is, shows your version and board and links the project pages (tested on the Wio Tracker L2 Pro and its WebUI page).
+
+#### Only on the Wio-LR2021 Dev Kit
+
+- **Pictures and voice messages between Wio-LR2021 Dev Kits (Media HAT):** send a photo or a short voice message to a contact from the board's button or the browser; a received voice message plays by itself when sounds are allowed, a transfer that fails is tried again more slowly, and channel, modulation, SF and bandwidth can be chosen under **Mgmt → Radio** (tested on two Dev Kits with LoRa, FLRC and FSK; O-QPSK, the slower SFs and the range not tested).
+- **Several LoRa speeds at once:** the Wio-LR2021 Dev Kit can hear up to four spreading factors at the same time, answers each contact on the one it was heard on and shows the SF in messages, log and contact list; add and remove them under **Mgmt → Radio → LoRa SFs in use** (tested on two Dev Kits).
+- **2.4 GHz mesh beside the normal one:** the Wio-LR2021 Dev Kit can listen to a second mesh on 2.4 GHz at the same time, switched on under **Mgmt → Radio → 2.4 GHz mesh** and off by default; 2.4 GHz can then be chosen for a channel, a contact or your adverts like an SF (tested on one Dev Kit; a message on 2.4 GHz between two boards not tested).
+- **Measure the distance to a contact:** **Measure distance** in a contact's detail in the browser shows how far away another Wio-LR2021 Dev Kit is, if its owner allows it under **Mgmt → Camera and voice → Answer distance measurements** (not tested on a device).
+- **More about each message:** the message detail shows the **Frequency offset** and the **Receiver gain** (tested on two Dev Kits).
+
+### Fixes and improvements
+
+#### Your data
+
+- **New contacts are saved promptly:** new contacts are now also saved while the screen stays on or while a phone app, a browser or Home Assistant stays connected; before, they could be lost when the power went off (tested on the CrowPanel 3.5 with an app and Home Assistant connected).
+- **Settings stay safe when the SD card fails:** a failed save is tried again, and a missing or faulty card no longer costs you settings or the data on the card (tested on the Wio Tracker L2 Pro with simulated card faults).
+- **Updating from an old firmware keeps your channels:** an update from v0.9.13 or older carries over every stored file, keeps the channel positions and survives a power cut; if something is still missing, the device asks what to do and saves nothing until you choose (tested on the Cardputer-Adv with old-format test data; a real T-Deck with the old firmware not tested).
+- **Warning before installing an old firmware:** the WebUI firmware upload asks first when the file is an old version that would erase the internal data (tested on the Heltec V4 in a desktop browser with a made-up file; phone browsers not tested).
+- **Backup restore with the advert files on the SD card:** on the SenseCAP Indicator with **Primary Disk** set to Internal, a restore is no longer refused for lack of space and keeps the advert files on the card (tested on the Cardputer-Adv; SenseCAP not tested).
+- **Loading a saved identity brings back its name:** loading a key from the SD card also brings back the device name saved with it (tested on the Wio Tracker L2 Pro).
+- **Unread messages of a replaced channel:** when you delete or replace a channel, its old messages and unread count go away with it (tested on the Wio Tracker L2 Pro).
+
+#### WebUI
+
+- **WebUI stays logged in and keeps its lists:** a second browser no longer throws out the first one, and after a reconnect or a page reload only the contacts that changed are loaded and the missed messages are there (tested on five boards in an automated browser; Safari not tested).
+- **Status and sensors keep updating:** after many settings were changed one after the other, the page could stop showing new status, sensor values and channels; now they keep arriving (tested on the Heltec V4 with a test client, not in a browser).
+- **Sender click right after login in the WebUI:** a click on a sender right after login waits for the contact list instead of saying "Not in contacts" (tested on the T-Deck Plus in an automated browser).
+- **Selection lists on the iPad:** a selection list should no longer open again by itself after a choice and should open on the first tap (not tested on a device).
+- **Airview in the light colour scheme:** the legend and the help text are darker, and the help text no longer runs over its title when you scroll (tested on the T-Deck Plus).
+- **Smaller fixes in the WebUI:** names with an apostrophe no longer break buttons, a lock picture upload no longer reports a false error, and the login page shows its version again (tested on the Wio Tracker L2 Pro and the Heltec V4).
+
+#### Connections
+
+- **Several apps over WiFi at the same time:** a phone and, for example, a home automation server no longer disconnect each other during the sync; up to three apps stay connected, two on boards without extra memory (tested on the T-Deck Plus, the SenseCAP Indicator, the CrowPanel 7 and the Cardputer-Adv with scripted apps; the phone app itself not tested).
+- **WiFi comes back by itself:** the T-Display P4 and the CrowPanel 7 reconnect also while the screen is dark, and a board that fell back to Bluetooth keeps trying to get back to WiFi (tested on several boards; a real router outage not tested).
+- **More free memory:** the Heltec V4 now connects to encrypted MQTT servers and to Coverage instead of waiting for memory, because features you do not use give theirs back (tested on three boards).
+- **MQTT observer: SNR just below zero:** a signal just below zero is now reported to the analyzer maps with its minus sign (not tested on a device).
+
+#### Contacts and repeaters
+
+- **Repeater Admin waits long enough:** status, access list, neighbours, owner and telemetry now wait at least 15 s for an answer (30 s over a flood route), count the time down and still show an answer that comes later (tested on the T-Deck Plus with the sending intercepted; a real repeater not tested).
+- **Discover regions finds the repeaters around you:** the search now waits long enough for the repeaters to answer and shows them by name (tested on the T-Deck Plus).
+- **Routes with 3-byte IDs:** contacts reached over repeaters with long IDs show their route and the number of stops again (tested on the T-Deck Plus; the Ping button not tested).
+- **Contact list:** badges that rarely change (type, favourite, GPS) stand on the right, changing ones (route, age, mail) left of them, on the device and in the WebUI (tested on a CrowPanel 3.5).
+- **One hop is written "1 hop":** the trace result, the hop limit for adding contacts and the hop counts in the WebUI no longer say "1 hops" (tested on the CrowPanel 3.5 and the Wio Tracker L2 Pro; the WebUI discovery and map texts not tested).
+
+#### Device
+
+- **Brightness 0 %:** the WebUI can set 0 % and the backlight is then really off, also after a restart (the screen still reacts to touch); the device slider stops at 1 %, and after a message blink the screen returns to your setting (tested on the T-Deck Plus, the CrowPanel 3.5 and the Heltec V4 TFT).
+- **Smaller fixes on the device:** buttons are large enough for a finger and react where you tap them, the on-screen keyboard stays above the tab bar at high zoom, and Polish and Czech capitals are drawn right (tested on three boards; two pages not tested).
+- **External GPS on the T-Deck Plus:** a plug-in GPS module that only sends plain position data is recognised from the first start (not tested on a device).
+- **Update ESP32-C6 on the CrowPanel 7:** the button now reacts whenever you tap it, not only when a newer version is known (tested on the CrowPanel 7; the update itself not run).
+
 ## [v0.9.16] - 2026-11-14
 
 ### What's new
