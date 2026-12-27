@@ -102,18 +102,18 @@ The screenshots show the **WebUI on a phone**, reached at `http://<devicename>.l
 <table>
   <tr>
     <td align="center"><img src="images/device-tdeck.jpeg" height="170"><br><sub><a href="https://lilygo.cc/en-us/products/t-deck-plus-1">LilyGO T-Deck</a> / T-Deck</sub></td>
-    <td align="center"><img src="images/device-tdisplay-p4.jpg" height="170"><br><sub>LilyGO T-Display P4 <i>(preview)</i></sub></td>
-    <td align="center"><img src="images/device-indicator.jpg" height="170"><br><sub>Seeed SenseCAP Indicator</sub></td>
+    <td align="center"><img src="images/device-tdisplay-p4.jpg" height="170"><br><sub><a href="https://lilygo.cc/products/t-display-p4">LilyGO T-Display P4</a> <i>(preview)</i></sub></td>
+    <td align="center"><img src="images/device-indicator.jpg" height="170"><br><sub><a href="https://www.seeedstudio.com/SenseCAP-Indicator-D1Pro-p-5644.html">Seeed SenseCAP Indicator</a></sub></td>
   </tr>
   <tr>
     <td align="center"><img src="images/device-crowpanel-35.jpg" height="170"><br><sub><a href="https://www.elecrow.com/pub/wiki/CrowPanel_Advance_3.5-HMI_ESP32_AI_Display.html">Elecrow CrowPanel 3.5″</a></sub></td>
     <td align="center"><img src="images/device-crowpanel-7.jpg" height="170"><br><sub><a href="https://www.elecrow.com/crowpanel-advanced-7inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-with-wifi-6-compatible-with-arduino-lvgl-micropython.html">Elecrow CrowPanel 7″</a></sub></td>
-    <td align="center"><img src="images/device-heltec-v4.jpg" height="170"><br><sub>Heltec V4 with display</sub></td>
+    <td align="center"><img src="images/device-heltec-v4.jpg" height="170"><br><sub><a href="https://heltec.org/project/wifi-lora-32-v4/">Heltec V4</a> with display</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="images/device-wio-l2-pro.jpg" height="170"><br><sub>Seeed Wio Tracker L2 Pro</sub></td>
-    <td align="center"><sub><a href="https://www.elecrow.com/pub/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html">Elecrow CrowPanel Advance 5.0″</a><br><i>(untested preview)</i><br><br>M5Stack Cardputer-Adv with Cap LoRa-1262 <i>(new)</i></sub></td>
-    <td align="center"><sub><b>WebUI-only (no screen):</b><br>Heltec V3<br>Seeed XIAO ESP32S3 WIO<br>Seeed Wio-LR2021 Dev Kit</sub></td>
+    <td align="center"><img src="images/device-wio-l2-pro.jpg" height="170"><br><sub><a href="https://www.seeedstudio.com/Wio-Tracker-L2-Pro-for-Meshtastic-p-0000.html">Seeed Wio Tracker L2 Pro</a></sub></td>
+    <td align="center"><sub><a href="https://www.elecrow.com/pub/wiki/CrowPanel_Advance_5.0-HMI_ESP32_AI_Display.html">Elecrow CrowPanel Advance 5.0″</a><br><i>(untested preview)</i><br><br><a href="https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3">M5Stack Cardputer-Adv</a> with <a href="https://shop.m5stack.com/products/cap-lora-1262-for-cardputer-adv-sx1262-atgm336h">Cap LoRa-1262</a> <i>(new)</i></sub></td>
+    <td align="center"><sub><b>WebUI-only (no screen):</b><br><a href="https://heltec.org/project/wifi-lora-32-v3/">Heltec V3</a><br><a href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html">Seeed XIAO ESP32S3 WIO</a><br><a href="https://www.seeedstudio.com/Wio-LR2021-Dev-Kit-p-7040.html">Seeed Wio-LR2021 Dev Kit</a></sub></td>
   </tr>
 </table>
 
